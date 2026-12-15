@@ -4,6 +4,8 @@
 
 **[下载安装包（Windows x64）](https://github.com/zierwang-source/Kehua/releases/latest/download/Kehua-Setup.exe)** · [版本说明与校验值](https://github.com/zierwang-source/Kehua/releases/latest)
 
+[日历源码](https://github.com/zierwang-source/Kehua/tree/main/assistant) · [会议助手源码](https://github.com/zierwang-source/Kehua/tree/main/Meeting-Assistant) · [下载 v1.2.1 完整源码 ZIP](https://github.com/zierwang-source/Kehua/archive/refs/tags/v1.2.1.zip)
+
 ## 第一次使用
 
 1. 下载并运行 `Kehua-Setup.exe`，按提示安装。默认安装到当前用户目录，可选择创建桌面快捷方式。
