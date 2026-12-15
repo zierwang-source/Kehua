@@ -1,0 +1,146 @@
+.salesUI,
+.salesUI * {
+  font-family: 'Microsoft YaHei';
+  box-sizing: border-box;
+}
+.salesUI {
+  --line: #8899aa55;
+  max-width: 1500px;
+  margin: auto;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.salesUI h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.salesUI h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 14px 0;
+}
+.salesUI :where(button, .pick, a, summary) {
+  cursor: pointer;
+  padding: 6px 10px;
+  color: var(--accent);
+}
+.dark .salesUI :where(button, .pick, a, summary) {
+  color: #7de6da;
+}
+.salesUI :is(button, .pick, a):hover {
+  background: #89a6ae22;
+}
+.salesUI button.primary {
+  background: #096e66;
+  color: white;
+}
+.salesUI button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.salesUI :is(input:not([type='checkbox']), textarea) {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  margin: 8px 0 12px;
+  background: transparent;
+  border-radius: 10px;
+  corner-shape: superellipse(1.5);
+}
+.salesUI :is(input, textarea):focus {
+  outline: 2px solid var(--accent);
+  box-shadow: 0 0 0 5px var(--sel);
+}
+.salesUI input[type='checkbox'] {
+  margin-right: 8px;
+}
+.salesUI textarea {
+  min-height: 65px;
+  resize: vertical;
+}
+.salesUI .bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.salesUI .split {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 0;
+}
+.salesUI section {
+  padding: 0 16px;
+  max-height: 72vh;
+  overflow: auto;
+  min-width: 0;
+}
+.salesUI .divider {
+  cursor: col-resize;
+  touch-action: none;
+  background: linear-gradient(
+    90deg,
+    transparent 44%,
+    var(--line) 45% 55%,
+    transparent 56%
+  );
+}
+.salesUI article {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.salesUI p {
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+.salesUI .lit {
+  background: #f4cf5755;
+}
+.salesUI audio {
+  max-width: 100%;
+}
+.salesUI nav {
+  display: none;
+}
+@media (max-width: 850px) {
+  body:has(.salesUI) aside.fixed {
+    display: none;
+  }
+  main:has(.salesUI) {
+    margin: 0;
+    padding: 14px;
+    width: 100%;
+  }
+  .salesUI nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .salesUI .split {
+    display: block;
+  }
+  .salesUI section {
+    padding: 4px;
+    max-height: 65vh;
+  }
+  .salesUI .divider {
+    display: none;
+  }
+}
+.salesUI .liveReply h2 {
+  font-size: 13px;
+  font-weight: 400;
+  margin: 8px 0 3px;
+}
+.salesUI .liveReply > p {
+  font-size: 16px;
+  line-height: 1.58;
+  margin: 0 0 12px;
+  text-wrap: pretty;
+}
+.salesUI .liveReply > p:first-of-type {
+  font-size: 15px;
+}

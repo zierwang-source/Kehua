@@ -1,0 +1,62 @@
+body {
+  margin: 0;
+  background: white;
+  color: #192c36;
+  font: 15px 'Microsoft YaHei';
+  padding: 16px 3vw;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  border: 0;
+  background: #edf5f4;
+  border-radius: 10px;
+  padding: 7px 12px;
+  corner-shape: superellipse(1.5);
+}
+select {
+  max-width: 100%;
+}
+label {
+  max-width: 100%;
+}
+a {
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid #dbe6e5;
+  margin-bottom: 18px;
+}
+.config {
+  max-width: 580px;
+  padding: 12px;
+}
+.note {
+  font-size: 13px;
+  color: #536672;
+}
+.salesUI button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  box-shadow: 0 0 0 5px var(--sel);
+}
+@media (max-width: 760px) {
+  .salesUI .split {
+    display: block !important;
+  }
+  .salesUI section {
+    max-height: none;
+    padding: 0;
+  }
+  .divider {
+    display: none;
+  }
+}

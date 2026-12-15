@@ -1,0 +1,11 @@
+out/
+release/
+packages/
+web/node_modules/
+*.db*
+*.dat
+*.log
+*.url
+.env*
+__pycache__/
+
