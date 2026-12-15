@@ -92,6 +92,8 @@ pwsh -File .\打包.ps1
 
 开发程序为 `assistant\可划.exe`，发行安装包为 `assistant\可划安装包.exe`。发布页将同一个安装包命名为 `Kehua-Setup.exe`。开发版支持 `--test` 后跟独立临时目录运行界面测试。使用 `uv run .\test_mcp.py` 检查 MCP 接口。
 
-## 第三方许可
+## 开源许可
 
-会议助手沿用 [AGPL-3.0](Meeting-Assistant/LICENSE)，对应源码包含在同一版本的仓库中。图标许可见 [Lucide LICENSE](assistant/Lucide-LICENSE.txt)。其余第三方组件的许可随安装包分发。
+可划的日历主程序、桌面挂件、MCP 接口和会议助手统一采用 [GNU Affero General Public License v3.0（AGPL-3.0）](LICENSE)。此授权也适用于 v1.2.1 发布的可划自有代码。
+
+第三方组件与素材各自遵循原有许可。图标许可见 [Lucide LICENSE](assistant/Lucide-LICENSE.txt)，会议助手的许可副本见 [Meeting-Assistant/LICENSE](Meeting-Assistant/LICENSE)。
