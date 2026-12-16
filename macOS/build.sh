@@ -4,7 +4,9 @@ cd "$(dirname "$0")/.."
 app="dist/可划.app"
 res="$app/Contents/Resources"
 mkdir -p "$res" "$app/Contents/MacOS"
-cp assistant/Skins/* assistant/almanac.txt LICENSE macOS/可划MCP.py "$res/"
+calendar=assistant
+if [[ -d Skins ]]; then calendar=.; fi
+cp "$calendar"/Skins/* "$calendar"/almanac.txt LICENSE macOS/可划MCP.py "$res/"
 cp macOS/Info.plist "$app/Contents/"
 mkdir -p Kehua.iconset
 for size in 16 32 128 256 512; do
