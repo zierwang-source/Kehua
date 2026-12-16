@@ -101,10 +101,13 @@ final class Delegate:NSObject,NSApplicationDelegate,UNUserNotificationCenterDele
     var panel:NSPanel!
     var lastDay=key(Date())
     func applicationDidFinishLaunching(_ notification:Notification){
-        let center=UNUserNotificationCenter.current()
-        center.delegate=self
-        center.requestAuthorization(options:[.alert,.sound]){ granted,_ in
-            if granted {DispatchQueue.main.async {self.store.reminders()}}
+        let smoke = CommandLine.arguments.contains("--smoke")
+        if !smoke {
+            let center = UNUserNotificationCenter.current()
+            center.delegate = self
+            center.requestAuthorization(options:[.alert,.sound]) { granted,_ in
+                if granted { DispatchQueue.main.async { self.store.reminders() } }
+            }
         }
         window=NSWindow(contentRect:NSRect(x:0,y:0,width:900,height:735),styleMask:[.titled,.closable,.miniaturizable,.resizable],backing:.buffered,defer:false)
         window.title="可划"
@@ -144,6 +147,15 @@ final class Delegate:NSObject,NSApplicationDelegate,UNUserNotificationCenterDele
             }
         }
         reset();show()
+        if smoke {
+            DispatchQueue.main.asyncAfter(deadline:.now()+1) {
+                self.window.displayIfNeeded()
+                precondition(self.window.isVisible && self.panel.isVisible)
+                precondition(self.window.contentView!.bounds.width >= 680)
+                print("calendar window and floating panel ready")
+                NSApp.terminate(nil)
+            }
+        }
         Timer.scheduledTimer(withTimeInterval:2,repeats:true){ _ in
             self.store.poll()
             if self.lastDay != key(Date()){self.lastDay=key(Date());self.store.reload()}

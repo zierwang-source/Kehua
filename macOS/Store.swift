@@ -51,7 +51,7 @@ final class Store: ObservableObject {
     @Published var cancel: Event?
     private var db: OpaquePointer?
     private var version: Int32 = -1
-    let testing = CommandLine.arguments.contains("--test") || CommandLine.arguments.contains("--check-import")
+    let testing = CommandLine.arguments.contains("--smoke") || CommandLine.arguments.contains("--test") || CommandLine.arguments.contains("--check-import")
     init() {
         let base = ProcessInfo.processInfo.environment["KEHUA_HOME"] ?? NSHomeDirectory()+"/Library/Application Support/Kehua"
         do { try FileManager.default.createDirectory(atPath:base,withIntermediateDirectories:true) }
