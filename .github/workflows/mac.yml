@@ -18,9 +18,10 @@ jobs:
           if-no-files-found: error
   verify:
     needs: build
+    timeout-minutes: 8
     strategy:
       matrix:
-        os: [macos-26, macos-15-intel]
+        os: [macos-26, macos-26-intel]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/setup-python@v5
@@ -38,10 +39,20 @@ jobs:
           codesign --verify --deep --strict "$app"
           lipo "$app/Contents/MacOS/Kehua" -verify_arch arm64 x86_64
           export KEHUA_HOME="$RUNNER_TEMP/data"
-          "$app/Contents/MacOS/Kehua" --test
-          "$app/Contents/MacOS/Kehua" --smoke
+          echo "APP_BIN=$app/Contents/MacOS/Kehua" >> "$GITHUB_ENV"
+          echo "KEHUA_HOME=$KEHUA_HOME" >> "$GITHUB_ENV"
+          echo "MCP_SCRIPT=$app/Contents/Resources/可划MCP.py" >> "$GITHUB_ENV"
+      - name: Exercise local calendar
+        run: |
+          "$APP_BIN" --test
+      - name: Launch calendar and widget
+        timeout-minutes: 2
+        run: |
+          "$APP_BIN" --smoke
           uname -m
+      - name: Check MCP and SQLite import
+        run: |
           python3 -m pip install --target "$RUNNER_TEMP/lib" 'mcp>=1.12,<2'
-          PYTHONPATH="$RUNNER_TEMP/lib" python3 "$app/Contents/Resources/可划MCP.py" --test
-          "$app/Contents/MacOS/Kehua" --check-import
+          PYTHONPATH="$RUNNER_TEMP/lib" python3 "$MCP_SCRIPT" --test
+          "$APP_BIN" --check-import
 
