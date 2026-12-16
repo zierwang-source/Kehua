@@ -23,6 +23,9 @@ jobs:
         os: [macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
     steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
           name: Kehua-macOS
@@ -33,10 +36,11 @@ jobs:
           hdiutil detach /Volumes/KehuaTest
           app="$RUNNER_TEMP/可划.app"
           codesign --verify --deep --strict "$app"
-          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/Kehua"
+          lipo "$app/Contents/MacOS/Kehua" -verify_arch arm64 x86_64
           export KEHUA_HOME="$RUNNER_TEMP/data"
           "$app/Contents/MacOS/Kehua" --test
           uname -m
           python3 -m pip install --target "$RUNNER_TEMP/lib" 'mcp>=1.12,<2'
           PYTHONPATH="$RUNNER_TEMP/lib" python3 "$app/Contents/Resources/可划MCP.py" --test
           "$app/Contents/MacOS/Kehua" --check-import
+
