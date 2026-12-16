@@ -3,7 +3,7 @@ import AppKit
 
 let skins = ["系统默认","晨雾","手账","铅笔素描","松绿线圈本","水彩","拼贴"]
 let motions = ["苹果式","鸿蒙式","灵动趣味","混合","跟随主题"]
-func animation(_ mode:Int,_ skin:Int) -> Animation? {
+func calendarMotion(_ mode:Int,_ skin:Int) -> Animation? {
     if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion { return nil }
     switch mode == 4 ? [1,1,2,3,0,1,2][skin] : mode {
     case 0: return .easeInOut(duration:0.22)
@@ -165,8 +165,8 @@ struct Planner: View {
             Color(white:0.96)
             if skin > 0, let img = NSImage(named:"paper\(skin)") { Image(nsImage:img).resizable() }
         }
-        .animation(animation(motion,skin),value:period).animation(animation(motion,skin),value:expanded)
-        .animation(animation(motion,skin),value:focus).tint(accent(skin))
+        .animation(calendarMotion(motion,skin),value:period).animation(calendarMotion(motion,skin),value:expanded)
+        .animation(calendarMotion(motion,skin),value:focus).tint(accent(skin))
         .sheet(item:$store.editing){ e in Editor(store:store,event:e) }
         .sheet(item:$store.selected){ e in
             VStack(alignment:.leading,spacing:18){

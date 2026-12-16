@@ -150,7 +150,7 @@ struct Editor:View {
                 }
             }.padding().background(.white,in:RoundedRectangle(cornerRadius:16))
             if !warning.isEmpty {Text(warning).foregroundColor(.red)}
-        }.animation(animation(motion,skin),value:active).padding(18).frame(width:420)
+        }.animation(calendarMotion(motion,skin),value:active).padding(18).frame(width:420)
         .background(Color(white:0.96)).onExitCommand {if active.isEmpty {dismiss()} else {active=""}}
     }
 }

@@ -28,7 +28,7 @@ struct WidgetFace:View {
                 }.rotationEffect(.degrees(-90))
                 Text("\(done)/\(list.count)").font(.headline).minimumScaleFactor(0.55)
             }
-        }.foregroundColor(.black).frame(width:58,height:58).padding(5).animation(animation(motion,skin),value:fraction)
+        }.foregroundColor(.black).frame(width:58,height:58).padding(5).animation(calendarMotion(motion,skin),value:fraction)
     }
 }
 struct TodayList:View {

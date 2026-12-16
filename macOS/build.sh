@@ -16,7 +16,7 @@ for size in 16 32 128 256 512; do
 done
 iconutil -c icns Kehua.iconset -o "$res/Kehua.icns"
 for arch in arm64 x86_64; do
-    xcrun swiftc -swift-version 5 -O -target "${arch}-apple-macosx13.0" -sdk "$(xcrun --show-sdk-path)" macOS/*.swift -o "Kehua-$arch"
+    xcrun swiftc -swift-version 5 -whole-module-optimization -O -target "${arch}-apple-macosx13.0" -sdk "$(xcrun --show-sdk-path)" macOS/*.swift -o "Kehua-$arch"
 done
 lipo -create Kehua-arm64 Kehua-x86_64 -output "$app/Contents/MacOS/Kehua"
 codesign --force --sign - "$app"
