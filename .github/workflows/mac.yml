@@ -1,0 +1,42 @@
+name: Kehua macOS
+on:
+  workflow_dispatch:
+  push:
+    paths: ['macOS/**', '.github/workflows/mac.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash macOS/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kehua-macOS
+          path: Kehua.dmg
+          if-no-files-found: error
+  verify:
+    needs: build
+    strategy:
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Kehua-macOS
+      - run: |
+          hdiutil verify Kehua.dmg
+          hdiutil attach -nobrowse -mountpoint /Volumes/KehuaTest Kehua.dmg
+          cp -R /Volumes/KehuaTest/可划.app "$RUNNER_TEMP/"
+          hdiutil detach /Volumes/KehuaTest
+          app="$RUNNER_TEMP/可划.app"
+          codesign --verify --deep --strict "$app"
+          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/Kehua"
+          export KEHUA_HOME="$RUNNER_TEMP/data"
+          "$app/Contents/MacOS/Kehua" --test
+          uname -m
+          python3 -m pip install --target "$RUNNER_TEMP/lib" 'mcp>=1.12,<2'
+          PYTHONPATH="$RUNNER_TEMP/lib" python3 "$app/Contents/Resources/可划MCP.py" --test
+          "$app/Contents/MacOS/Kehua" --check-import
